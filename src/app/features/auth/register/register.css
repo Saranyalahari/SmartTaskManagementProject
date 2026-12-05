@@ -1,0 +1,95 @@
+/* 1. Lock the 2-column grid to the exact screen height */
+.split-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100vh;
+  height: 100dvh;
+  width: 100vw;
+  overflow: hidden; /* Prevents the image from increasing page height */
+}
+
+/* 2. Left column: centers the login card vertically and horizontally */
+.left-panel {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background-color: #64906c;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* 3. Right column: constrains the image to the exact viewport height */
+.right-panel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  overflow: hidden;
+  background-color: #f4f3ef; /* Matches your illustration's cream background */
+}
+
+.right-panel img {
+  height: 100%;
+  width: 100%;
+  max-height: 100vh;
+  object-fit: contain; /* Shows the full character without cropping or stretching height */
+  display: block;
+}
+
+.form-card {
+    place-self: center;
+    width: 100%;
+    max-width: 400px;
+    border: 1px solid #d1d5db;
+    background-color: rgb(247, 237, 224);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+}
+
+.form-title {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    font-weight: 700;
+    color: #64906c;
+    margin-bottom: 1.5rem;
+}
+
+.input-field {
+    width: 95%;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    font-size: 1rem;
+    line-height: 2rem;
+    outline: none;
+    margin-bottom: 2rem;
+}
+
+.input-field:focus {
+    box-shadow: 0 0 0 2px #3b82f6;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.btn {
+    width: 15rem;
+    background-color: #64906c;
+    color: #ffffff;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 400;
+    padding: 0.5rem 0;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn:hover {
+    background-color: #649061;
+}

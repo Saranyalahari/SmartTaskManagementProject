@@ -1,0 +1,62 @@
+<div class="app-layout">
+  <header class="topbar">
+    <div class="header-left">
+      <h1 class="heading">Smart Task Management</h1>
+    </div>
+
+    <div class="header-right">
+      <div class="welcome-info">
+        <span class="greeting">{{authService.username()}}</span>
+        <span id="current-date" class="date"> {{todayDate | date:
+        'EEEE, dd MMMM yyyy' | titlecase }}</span>
+      </div>
+      <img src="images/profile.png" alt="Profile" class="avatar" />
+    </div>
+  </header>
+
+  <div class="dashboard-container">
+    <nav class="sidebar">
+      <ul>
+        <li>
+          <a routerLink="/dashboard" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+            <img src="/images/home.png" alt="Dashboard" class="icon"> Dashboard
+          </a>
+        </li>
+        <li>
+          <a routerLink="/calendar" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+            <img src="/images/calendar.png" alt="Calendar" class="icon"> Calendar
+          </a>
+        </li>
+        <li>
+          <a routerLink="/kanban" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+            <img src="/images/kanban.png" alt="Kanban" class="icon"> Kanban
+          </a>
+        </li>
+        <li>
+          <a routerLink="/taskList" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+            <img src="/images/tasklist.png" alt="List" class="icon"> Tasks
+          </a>
+        </li>
+        <li>
+          <a routerLink="/analytics" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+            <img src="/images/analytics.png" alt="Analytics" class="icon"> Analytics
+          </a>
+        </li>
+        <li>
+          <a routerLink="/settings" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+            <img src="/images/user.png" alt="Settings" class="icon"> Settings
+          </a>
+        </li>
+      </ul>
+      <div class="sidebar-footer">
+        <button type="button" class="logout-btn" (click)="logout()">
+         Logout
+        </button>
+    </div>
+    </nav>
+
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

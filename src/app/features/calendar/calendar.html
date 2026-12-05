@@ -1,0 +1,36 @@
+<div class="calendar-wrapper">
+  <div class="calendar-header">
+    <h2>{{ monthYear }}</h2>
+    <div class="nav-buttons">
+      <button routerLink="/taskForm" class="btn-add">+ Add Task</button>
+      <button (click)="changeMonth(-1)">&lt; Prev</button>
+      <button (click)="changeMonth(1)">Next &gt;</button>
+    </div>
+  </div>
+
+  <div class="calendar-grid">
+    <div class="weekday" *ngFor="let day of weekDays">{{ day }}</div>
+
+    <div
+      class="day-cell"
+      *ngFor="let date of calendarDays"
+      [class.empty]="!date"
+      [class.today]="isToday(date)"
+    >
+      <span class="date-number" *ngIf="date">{{ date }}</span>
+
+      <!-- Tasks due on this day -->
+      <div class="day-tasks" *ngIf="date">
+        <div
+          class="task-pill"
+          *ngFor="let task of getTasksForDay(date)"
+          [ngClass]="task.priority.toLowerCase()"
+          [title]="task.title + ' (' + task.status + ')'"
+          (click)="openTask(task)"
+        >
+          {{ task.title }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

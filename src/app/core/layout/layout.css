@@ -1,0 +1,171 @@
+@import url('https://googleapis.com');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #1a1a1a;
+}
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;      /* Locks layout height so sidebar stretches to the bottom */
+  overflow: hidden;
+}
+
+/* Top Header Bar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #d6e4f7;
+  padding: 20px 24px;
+  border-bottom: 1px solid #b6cde8;
+  flex-shrink: 0;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.heading {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+/* Menu Bar Next to Heading */
+.top-menu {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Right Side: Welcome, Date & Avatar */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.welcome-info {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  line-height: 1.3;
+}
+
+.greeting {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.date {
+  font-size: 0.8rem;
+  color: #475569;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #94a3b8;
+}
+
+/* Main Body Area */
+.dashboard-container {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Left Sidebar */
+.sidebar {
+  width: 240px;
+  background-color: #d6e4f7;
+  padding: 20px 15px;
+  border-right: 1px solid #b6cde8;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Pushes .sidebar-footer to the bottom */
+}
+
+.sidebar ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #1a1a1a;
+  font-size: 1rem;
+  padding: 10px 12px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.sidebar a:hover,
+.sidebar a.active-link,
+.logout-btn:hover {
+  background-color: #bdd3f2;
+  font-weight: 600;
+}
+
+.sidebar .icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* Pinned Bottom Logout Section */
+.sidebar-footer {
+  padding-top: 12px;
+  border-top: 1px solid #b6cde8;
+}
+
+.logout-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: none;
+  border: none;
+  color: #1a1a1a;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 10px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.2s ease;
+}
+
+
+/* Routed Page Area */
+.main-content {
+  flex: 1;
+  padding: 24px;
+  background-color: #f8fafc;
+  overflow-y: auto;
+}

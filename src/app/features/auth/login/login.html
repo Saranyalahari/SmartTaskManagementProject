@@ -1,0 +1,41 @@
+<div class="split-container">
+  <div class="left-panel">
+    <form class="login-card" [formGroup]="loginForm" (ngSubmit)="onLogin()">
+      <h2 class="login-title">Login</h2>
+
+      <input
+        type="email"
+        placeholder="Enter your email"
+        class="input-field"
+        formControlName="email"
+      />
+      <input
+        type="password"
+        placeholder="Password"
+        class="input-field password-field"
+        formControlName="password"
+      />
+
+      @if (errorMessage()) {
+        <p role="alert" style="color: #b00020; margin: 4px 0;">{{ errorMessage() }}</p>
+      }
+
+      <div class="forgot-wrapper">
+        <a routerLink="/forgot-password" class="forgot-link" (click)="ForgotPassword()">
+          Forgot Password?
+        </a>
+      </div>
+
+      <div class="button-group">
+        <button type="submit" class="btn" [disabled]="isSubmitting()">
+          {{ isSubmitting() ? 'Logging in...' : 'Login' }}
+        </button>
+        <button type="button" class="btn" (click)="onRegister()">Register</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="right-panel">
+    <img src="/images/image.png" alt="Logo" />
+  </div>
+</div>

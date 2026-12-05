@@ -1,0 +1,60 @@
+<div class="kanban-wrapper">
+  <div class="kanban-toolbar">
+    <button class="btn-filter" (click)="toggleFilter()">
+      <span>⚙</span> {{ selectedPriority === 'All' ? 'Filter: All' : 'Priority: ' + selectedPriority }}
+    </button>
+    <button class="btn-add-new" routerLink="/taskForm"><span>+</span> Add New</button>
+  </div>
+
+  <div class="board-columns">
+    <!-- Loop through the 3 columns matching Task.status -->
+    <section class="kanban-col" *ngFor="let col of columns">
+      <div class="col-header">
+        <h3>{{ col.label }} ({{ getTasksByStatus(col.key).length }})</h3>
+      </div>
+
+      <div class="card-list">
+        <article class="task-card" *ngFor="let task of getTasksByStatus(col.key)">
+          <div class="card-top">
+            <div class="badges">
+              <span class="cat-badge" [ngClass]="task.category.toLowerCase()">{{ task.category }}</span>
+              <span class="priority" [ngClass]="task.priority.toLowerCase()">● {{ task.priority }}</span>
+            </div>
+
+            <div class="top-actions">
+              <button class="menu-dots" (click)="toggleMenu(task.id, $event)">•••</button>
+            </div>
+          </div>
+
+          <h4 class="task-title">{{ task.title }}</h4>
+
+          <div class="card-footer">
+            <div class="meta">
+              <span>🕒 {{ task.dueDate }}</span>
+              <span *ngIf="task.estimatedDuration">⏱ {{ task.estimatedDuration }}h</span>
+            </div>
+          </div>
+
+          <!-- Hidden by default; appears ONLY when this task's three dots are clicked -->
+          <div class="context-menu" *ngIf="activeMenuTaskId === task.id" (click)="$event.stopPropagation()">
+            <button (click)="editTask(task)"><span>✎</span> Edit Task</button>
+            <button *ngIf="task.status !== 'Completed'" (click)="markAsDone(task)">
+              <span>✓</span> Mark as Done
+            </button>
+            <div class="menu-divider"></div>
+            <button class="danger" (click)="deleteTask(task.id)"><span>🗑</span> Delete Task</button>
+          </div>
+        </article>
+
+        <button
+          class="btn-col-add"
+          *ngIf="col.key !== 'Completed'"
+          routerLink="/taskForm"
+          [queryParams]="{ status: col.key }"
+        >
+          + Add a task
+        </button>
+      </div>
+    </section>
+  </div>
+</div>

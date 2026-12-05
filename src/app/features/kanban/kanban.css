@@ -1,0 +1,291 @@
+/* Fills the remaining viewport space inside your layout's <main class="main-content"> */
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.kanban-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 18px;
+}
+
+/* Top Toolbar (Filter & Add New Buttons) */
+.kanban-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.btn-filter,
+.btn-add-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  background: #ffffff;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-filter {
+  border: 1px solid #cbd5e1;
+  color: #475569;
+}
+
+.btn-filter:hover {
+  background: #f1f5f9;
+}
+
+.btn-add-new {
+  border: 1px solid #93c5fd;
+  color: #2563eb;
+}
+
+.btn-add-new:hover {
+  background: #eff6ff;
+}
+
+/* 3-Column Board Container */
+.board-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Individual Column (To Do, In Progress, Done) */
+.kanban-col {
+  background-color: #f4f5f7;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.col-header {
+  margin-bottom: 14px;
+  flex-shrink: 0;
+}
+
+.col-header h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+/* Scrollable Task Card List inside Each Column */
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  overflow-x: visible;
+  padding-right: 4px;
+  flex: 1;
+}
+
+/* Individual White Task Card */
+.task-card {
+  position: relative; /* Anchors the absolute .context-menu dropdown */
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: box-shadow 0.2s ease;
+}
+
+.task-card:hover {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Category Pills */
+.cat-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+
+.cat-badge.work       { background: #ede9fe; color: #6d28d9; }
+.cat-badge.project    { background: #fce7f3; color: #be185d; }
+.cat-badge.assignment { background: #fef3c7; color: #b45309; }
+.cat-badge.research   { background: #e0f2fe; color: #0369a1; }
+.cat-badge.other      { background: #dcfce7; color: #15803d; }
+
+/* Priority Indicators */
+.priority {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.priority.normal { color: #22c55e; }
+.priority.low    { color: #94a3b8; }
+.priority.high   { color: #ef4444; }
+
+/* Right Icons on Card Header (Favorite Star + Three Dots) */
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.star-icon {
+  color: #f59e0b;
+  font-size: 0.85rem;
+}
+
+.menu-dots {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 0.85rem;
+  cursor: pointer;
+  letter-spacing: 1px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.menu-dots:hover {
+  background-color: #f1f5f9;
+  color: #334155;
+}
+
+/* Task Title */
+.task-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+/* Card Footer (Due Date, Attachments & Member Avatars) */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.76rem;
+  color: #64748b;
+}
+
+.avatars {
+  display: flex;
+  align-items: center;
+}
+
+.mini-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #bfdbfe;
+  color: #1d4ed8;
+  font-size: 0.65rem;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid #ffffff;
+  margin-left: -6px;
+}
+
+.mini-avatar:first-child {
+  margin-left: 0;
+}
+
+/* Three-Dot Dropdown Context Menu */
+.context-menu {
+  position: absolute;
+  top: 36px;
+  right: 12px;
+  width: 175px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  padding: 6px 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+}
+
+.context-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  color: #334155;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.context-menu button:hover {
+  background-color: #f8fafc;
+}
+
+.menu-divider {
+  height: 1px;
+  background-color: #f1f5f9;
+  margin: 4px 0;
+}
+
+.context-menu button.danger {
+  color: #ef4444;
+}
+
+.context-menu button.danger:hover {
+  background-color: #fef2f2;
+}
+
+/* Bottom "+ Add a task" Button inside Column */
+.btn-col-add {
+  background: none;
+  border: none;
+  color: #475569;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: left;
+  padding: 6px 4px;
+  cursor: pointer;
+  margin-top: 2px;
+  transition: color 0.15s ease;
+}
+
+.btn-col-add:hover {
+  color: #0f172a;
+}

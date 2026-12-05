@@ -1,0 +1,215 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.tasklist-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 16px;
+}
+
+/* Top Toolbar */
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.list-header h2 {
+  font-size: 1.35rem;
+  color: #0f172a;
+}
+
+.subtitle {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-input,
+.status-select {
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  background: #ffffff;
+  color: #1e293b;
+  outline: none;
+}
+
+.search-input {
+  width: 220px;
+}
+
+.search-input:focus,
+.status-select:focus {
+  border-color: #2563eb;
+}
+
+.btn-primary {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #1d4ed8;
+}
+
+/* Table Card Container */
+.table-card {
+  flex: 1;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.table-scroll {
+  flex: 1;
+  overflow: auto;
+}
+
+/* Table Styling */
+.tasks-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.tasks-table thead th {
+  position: sticky;
+  top: 0;
+  background-color: #f1f5f9;
+  color: #334155;
+  font-weight: 600;
+  padding: 12px 14px;
+  border-bottom: 1px solid #cbd5e1;
+  z-index: 5;
+}
+
+.tasks-table tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #1e293b;
+}
+
+.tasks-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+/* Column Specific Styles */
+.id-col {
+  font-weight: 700;
+  color: #475569;
+}
+
+.title-col {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.desc-col {
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #475569;
+}
+
+.date-col {
+  color: #64748b;
+  font-size: 0.82rem;
+}
+
+/* Category Pills */
+.cat-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 4px;
+}
+
+.cat-badge.work       { background: #ede9fe; color: #6d28d9; }
+.cat-badge.project    { background: #fce7f3; color: #be185d; }
+.cat-badge.assignment { background: #fef3c7; color: #b45309; }
+.cat-badge.research   { background: #e0f2fe; color: #0369a1; }
+.cat-badge.other      { background: #dcfce7; color: #15803d; }
+
+/* Priority Indicators */
+.priority-dot {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.priority-dot.normal { color: #22c55e; }
+.priority-dot.low    { color: #94a3b8; }
+.priority-dot.high   { color: #ef4444; }
+
+/* Status Pills */
+.status-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+.status-pill.todo     { background: #f1f5f9; color: #475569; }
+.status-pill.progress { background: #e0e7ff; color: #1d4ed8; }
+.status-pill.done     { background: #dcfce7; color: #15803d; }
+
+/* Action Buttons */
+.actions-col {
+  display: flex;
+  gap: 6px;
+}
+
+.action-btn {
+  background: none;
+  border: 1px solid transparent;
+  padding: 4px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background-color 0.15s ease;
+}
+
+.action-btn.edit:hover {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.action-btn.delete:hover {
+  background: #fef2f2;
+  color: #ef4444;
+}
+
+.empty-row {
+  text-align: center;
+  padding: 32px !important;
+  color: #64748b;
+}

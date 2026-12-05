@@ -1,0 +1,91 @@
+<div class="tasklist-wrapper">
+  <!-- Header & Filters -->
+  <div class="list-header">
+    <div>
+      <h2>All Tasks</h2>
+      <p class="subtitle">Manage and track all scheduled tasks</p>
+    </div>
+
+    <div class="header-actions">
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Search title or description..."
+        [(ngModel)]="searchQuery"
+      />
+
+      <select class="status-select" [(ngModel)]="statusFilter">
+        <option value="All">All Status</option>
+        <option value="To Do">To Do</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+
+      <button class="btn-primary" routerLink="/taskForm">+ New Task</button>
+    </div>
+  </div>
+
+  <!-- Scrollable Table Card -->
+  <div class="table-card">
+    <div class="table-scroll">
+      <table class="tasks-table">
+        <thead>
+          <tr>
+            <th>Task ID</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Due Date</th>
+            <th>Created At</th>
+            <th>Completed At</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let task of filteredTasks; let i = index">
+            <!-- Sequential ID starting from 1 -->
+            <td class="id-col">{{ i + 1 }}</td>
+            <td class="title-col">{{ task.title }}</td>
+            <td class="desc-col" [title]="task.description">{{ task.description }}</td>
+            <td>
+              <span class="cat-badge" [ngClass]="task.category.toLowerCase()">
+                {{ task.category }}
+              </span>
+            </td>
+            <td>
+              <span class="priority-dot" [ngClass]="task.priority.toLowerCase()">
+                ● {{ task.priority }}
+              </span>
+            </td>
+            <td>
+              <span
+                class="status-pill"
+                [ngClass]="{
+                  'todo': task.status === 'To Do',
+                  'progress': task.status === 'In Progress',
+                  'done': task.status === 'Completed'
+                }"
+              >
+                {{ task.status }}
+              </span>
+            </td>
+            <td class="date-col">{{ task.dueDate }}</td>
+            <td class="date-col">{{ task.createdAt | date:'yyyy-MM-dd' }}</td>
+            <td class="date-col">{{ task.completedAt ? (task.completedAt | date:'yyyy-MM-dd') : '—' }}</td>
+            <td class="actions-col">
+              <button class="action-btn edit" title="Edit" (click)="editTask(task.id)">✎</button>
+              <button class="action-btn delete" title="Delete" (click)="deleteTask(task.id)">🗑</button>
+            </td>
+          </tr>
+
+          <!-- Empty State -->
+          <tr *ngIf="filteredTasks.length === 0">
+            <td colspan="10" class="empty-row">No tasks match your filter criteria.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

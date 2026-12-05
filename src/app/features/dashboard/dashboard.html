@@ -1,0 +1,150 @@
+<div class="dashboard-wrapper">
+  <!-- Top Action Row -->
+  <div class="dashboard-header">
+    <h2>Overview</h2>
+    <button class="quick-add-btn" (click)="openQuickAdd()">+ Quick Add Task</button>
+  </div>
+
+  <!-- Row 1: Dynamic Statistics Cards -->
+  <section class="stats-row">
+    <div class="stat-card">
+      <span class="stat-label">Total Tasks</span>
+      <strong class="stat-num">{{ totalCount }}</strong>
+    </div>
+    <div class="stat-card completed">
+      <span class="stat-label">Completed</span>
+      <strong class="stat-num">{{ completedCount }}</strong>
+    </div>
+    <div class="stat-card pending">
+      <span class="stat-label">Pending</span>
+      <strong class="stat-num">{{ pendingCount }}</strong>
+    </div>
+    <div class="stat-card overdue">
+      <span class="stat-label">Overdue</span>
+      <strong class="stat-num">{{ overdueCount }}</strong>
+    </div>
+  </section>
+
+  <!-- Row 2 & 3 Grid -->
+  <div class="main-grid">
+    <!-- Row 2 Left: Weekly Chart -->
+    <section class="card chart-card">
+      <div class="card-header">
+        <h3>Weekly Task Completion</h3>
+        <span class="badge">This Week</span>
+      </div>
+      <div class="weekly-chart">
+        <div class="bar-col"><div class="bar" style="height: 60%;"></div><span>Mon</span></div>
+        <div class="bar-col"><div class="bar" style="height: 85%;"></div><span>Tue</span></div>
+        <div class="bar-col"><div class="bar" style="height: 45%;"></div><span>Wed</span></div>
+        <div class="bar-col"><div class="bar" style="height: 95%;"></div><span>Thu</span></div>
+        <div class="bar-col"><div class="bar" style="height: 70%;"></div><span>Fri</span></div>
+        <div class="bar-col"><div class="bar" style="height: 40%;"></div><span>Sat</span></div>
+        <div class="bar-col"><div class="bar" style="height: 30%;"></div><span>Sun</span></div>
+      </div>
+    </section>
+
+    <!-- Row 2 Right: Dynamic Upcoming Deadlines -->
+    <section class="card deadlines-card">
+      <div class="card-header">
+        <h3>Upcoming Deadlines</h3>
+      </div>
+      <ul class="task-list">
+        <li *ngFor="let task of upcomingDeadlines">
+          <div class="task-info">
+            <strong>{{ task.title }}</strong>
+            <small>Due {{ task.dueDate }}</small>
+          </div>
+          <span class="pill" [ngClass]="{
+            'urgent': task.priority === 'High',
+            'warning': task.priority === 'Medium',
+            'normal': task.priority === 'Low'
+          }">{{ task.priority }}</span>
+        </li>
+        <li *ngIf="upcomingDeadlines.length === 0">
+          <small>No upcoming deadlines!</small>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Row 3 Left: Dynamic Recent Tasks -->
+    <section class="card recent-card">
+      <div class="card-header">
+        <h3>Recent Tasks</h3>
+        <a routerLink="/taskList" class="view-link">View All</a>
+      </div>
+      <ul class="task-list">
+        <li *ngFor="let task of recentTasks">
+          <div class="task-info">
+            <strong>{{ task.title }}</strong>
+            <small>{{ task.category }} • Due {{ task.dueDate }}</small>
+          </div>
+          <span class="status" [ngClass]="{
+            'done': task.status === 'Completed',
+            'progress': task.status === 'In Progress',
+            'pending-tag': task.status === 'To Do'
+          }">{{ task.status }}</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Row 3 Right: Dynamic Productivity Summary -->
+    <section class="card summary-card">
+      <div class="card-header">
+        <h3>Productivity Summary</h3>
+      </div>
+      <div class="summary-body">
+        <div class="progress-ring" [style.background]="'conic-gradient(#2563eb ' + completionPercentage + '%, #e2e8f0 0)'">
+          <div class="ring-inner">
+            <strong>{{ completionPercentage }}%</strong>
+            <small>Completed</small>
+          </div>
+        </div>
+        <div class="goal-details">
+          <div class="goal-row">
+            <span>Tasks Completed</span>
+            <strong>{{ completedCount }} / {{ totalCount }}</strong>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="completionPercentage"></div>
+          </div>
+          <p class="goal-note">{{ pendingCount }} tasks remaining to complete.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Quick Add Task Modal -->
+<div class="modal-backdrop" *ngIf="showQuickAddModal" (click)="closeQuickAdd()">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>Quick Add Task</h3>
+      <button class="close-btn" (click)="closeQuickAdd()">✕</button>
+    </div>
+
+    <form (ngSubmit)="saveQuickTask()" class="modal-form">
+      <input type="text" placeholder="Task title *" [(ngModel)]="quickTask.title" name="title" required />
+      <textarea rows="2" placeholder="Description (optional)" [(ngModel)]="quickTask.description" name="description"></textarea>
+
+      <div class="modal-row">
+        <input type="text" placeholder="Category (e.g., Work)" [(ngModel)]="quickTask.category" name="category" />
+        <select [(ngModel)]="quickTask.priority" name="priority">
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+      </div>
+
+      <div class="modal-row">
+        <input type="date" [(ngModel)]="quickTask.dueDate" name="dueDate" required />
+        <input type="number" min="0.5" step="0.5" placeholder="Est. Hours" [(ngModel)]="quickTask.estimatedDuration" name="estimatedDuration" />
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" (click)="closeQuickAdd()">Cancel</button>
+        <button type="submit" class="btn-save" [disabled]="!quickTask.title.trim()">Save Task</button>
+      </div>
+    </form>
+  </div>
+</div>
