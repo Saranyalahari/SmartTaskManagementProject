@@ -5,13 +5,19 @@
     </div>
 
     <div class="header-right">
-      <div class="welcome-info">
-        <span class="greeting">{{authService.username()}}</span>
-        <span id="current-date" class="date"> {{todayDate | date:
-        'EEEE, dd MMMM yyyy' | titlecase }}</span>
-      </div>
-      <img src="images/profile.png" alt="Profile" class="avatar" />
+    <div class="welcome-info">
+      <span class="greeting">{{ authService.username() }}</span>
+      <span id="current-date" class="date">
+        {{ todayDate | date: 'EEEE, dd MMMM yyyy' | titlecase }}
+      </span>
     </div>
+    <img
+      [src]="authService.avatarUrl()"
+      (error)="$any($event.target).src = 'images/profile.png'"
+      alt="Profile"
+      class="avatar"
+    />
+  </div>
   </header>
 
   <div class="dashboard-container">

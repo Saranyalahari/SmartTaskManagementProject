@@ -96,15 +96,18 @@
             type="date"
             id="dueDate"
             formControlName="dueDate"
+            [min]="minDate"
           />
 
-          @if (taskForm.get('dueDate')?.touched &&
-               taskForm.get('dueDate')?.invalid) {
-            <small class="error">
-              Please select a due date.
-            </small>
+          @if (taskForm.get('dueDate')?.touched && taskForm.get('dueDate')?.hasError('required')) {
+            <small class="error">Please select a due date.</small>
+          }
+
+          @if (taskForm.get('dueDate')?.touched && taskForm.get('dueDate')?.hasError('pastDate')) {
+            <small class="error">Due date cannot be in the past.</small>
           }
         </div>
+
 
         <div class="form-group">
           <label for="estimatedDuration">Est. Hours</label>

@@ -1,1 +1,93 @@
-<p>settings works!</p>
+<div class="settings-wrapper">
+  <div class="settings-header">
+    <h2>Account Settings</h2>
+    <p class="subtitle">Manage your profile picture, personal details, and password</p>
+  </div>
+
+  <div class="settings-grid">
+    <!-- Left Card: Profile & Avatar -->
+    <section class="settings-card">
+      <h3>Profile Information</h3>
+
+      <div class="avatar-upload-row">
+        <img [src]="previewUrl()" alt="Profile Preview" class="profile-preview" />
+        <div class="upload-actions">
+          <label for="avatar-input" class="btn-upload">Choose Photo</label>
+          <input
+            id="avatar-input"
+            type="file"
+            accept="image/*"
+            (change)="onFileSelected($event)"
+            hidden
+          />
+          <small>JPG, PNG or GIF. Updates your navbar avatar.</small>
+        </div>
+      </div>
+
+      <form (ngSubmit)="saveProfile()" class="settings-form">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" [value]="email" disabled class="disabled-input" />
+        </div>
+
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input id="fullName" type="text" [(ngModel)]="fullName" name="fullName" placeholder="Your full name" />
+        </div>
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input id="username" type="text" [(ngModel)]="username" name="username" placeholder="Display username" />
+        </div>
+
+        @if (profileMessage()) {
+          <p class="feedback" [class.error]="profileMessage().startsWith('Error')">
+            {{ profileMessage() }}
+          </p>
+        }
+
+        <button type="submit" class="btn-save" [disabled]="isSaving()">
+          {{ isSaving() ? 'Saving...' : 'Save Profile' }}
+        </button>
+      </form>
+    </section>
+
+    <!-- Right Card: Security / Password -->
+    <section class="settings-card">
+      <h3>Change Password</h3>
+
+      <form (ngSubmit)="changePassword()" class="settings-form">
+        <div class="form-group">
+          <label for="newPassword">New Password</label>
+          <input
+            id="newPassword"
+            type="password"
+            [(ngModel)]="newPassword"
+            name="newPassword"
+            placeholder="Minimum 6 characters"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm New Password</label>
+          <input
+            id="confirmPassword"
+            type="password"
+            [(ngModel)]="confirmPassword"
+            name="confirmPassword"
+            placeholder="Re-enter new password"
+          />
+        </div>
+
+        @if (passwordMessage()) {
+          <p class="feedback" [class.error]="passwordMessage().startsWith('Error')">
+            {{ passwordMessage() }}
+          </p>
+        }
+
+        <button type="submit" class="btn-save secondary">Update Password</button>
+      </form>
+    </section>
+  </div>
+</div>
+

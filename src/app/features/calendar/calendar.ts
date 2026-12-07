@@ -19,13 +19,9 @@ export class Calendar implements OnInit {
   monthYear = '';
   weekDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   calendarDays: (number | null)[] = [];
-  allTasks: Task[] = [];
 
   ngOnInit(): void {
-    this.taskService.tasks$.subscribe((tasks: Task[]) => {
-      this.allTasks = tasks;
-      this.generateCalendar();
-    });
+    this.generateCalendar();
   }
 
   generateCalendar(): void {
@@ -55,7 +51,7 @@ export class Calendar implements OnInit {
     this.generateCalendar();
   }
 
-  // Matches tasks whose dueDate (YYYY-MM-DD) falls on the given calendar day
+  // Reads directly from the reactive signal so tasks appear on their due date immediately
   getTasksForDay(day: number | null): Task[] {
     if (!day) return [];
     const year = this.currentDate.getFullYear();
@@ -63,7 +59,7 @@ export class Calendar implements OnInit {
     const formattedDay = String(day).padStart(2, '0');
     const targetDate = `${year}-${month}-${formattedDay}`;
 
-    return this.allTasks.filter(task => task.dueDate === targetDate);
+    return this.taskService.tasks().filter(task => task.dueDate === targetDate);
   }
 
   isToday(day: number | null): boolean {

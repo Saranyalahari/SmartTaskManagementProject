@@ -1,0 +1,187 @@
+:host,
+.analytics-wrapper,
+.time-card,
+.chart-card {
+  display: flex;
+  flex-direction: column;
+}
+
+:host {
+  height: 100%;
+  min-height: 0;
+}
+
+.analytics-wrapper {
+  height: 100%;
+  gap: 16px;
+}
+
+.analytics-header,
+.time-cards-row,
+.insights-section {
+  flex-shrink: 0;
+}
+
+.analytics-header h2 {
+  font-size: 1.35rem;
+  color: #0f172a;
+}
+
+.subtitle {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+/* Shared White Card Surface */
+.time-card,
+.chart-card,
+.insights-section {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+/* Row 1: Time Tracking Cards */
+.time-cards-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.time-card {
+  border-left: 4px solid #3b82f6;
+  padding: 12px 16px;
+  gap: 4px;
+}
+
+.time-card.completed { border-left-color: #10b981; }
+.time-card.remaining { border-left-color: #f59e0b; }
+.time-card.avg       { border-left-color: #8b5cf6; }
+
+.time-card .label {
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.time-card strong {
+  font-size: 1.35rem;
+  color: #0f172a;
+}
+
+/* Row 2: Three Chart.js Panels */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1.2fr;
+  gap: 16px;
+  flex: 1;
+  min-height: 220px;
+}
+
+.chart-card {
+  padding: 14px 16px;
+  min-height: 0;
+}
+
+.chart-card h3,
+.insights-section h3 {
+  font-size: 0.95rem;
+  color: #0f172a;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.chart-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.chart-card-header h3 {
+  margin-bottom: 0;
+}
+
+/* 3-Week Switcher Controls (Matches App Button Theme) */
+.week-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f1f5f9;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.week-nav button {
+  background-color: #d6e4f7;
+  border: 1px solid #93c5fd;
+  border-radius: 4px;
+  width: 22px;
+  height: 22px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #0f172a;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.week-nav button:hover:not(:disabled) {
+  background-color: #8ab5f1;
+  border-color: #60a5fa;
+}
+
+.week-nav button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.canvas-box {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Row 3: Productivity Insights */
+.insights-section {
+  padding: 14px 18px;
+}
+
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.insight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #f8fafc;
+  border: 1px solid #f1f5f9;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.insight-icon {
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.insight-text strong {
+  display: block;
+  font-size: 0.85rem;
+  color: #1e293b;
+}
+
+.insight-text p {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin-top: 2px;
+}

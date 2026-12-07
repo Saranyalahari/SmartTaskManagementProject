@@ -57,4 +57,33 @@ export class AuthService {
   signOut() {
     return this.supabase.auth.signOut();
   }
+
+  // Add inside AuthService in src/app/core/services/auth.ts
+
+  readonly avatarUrl = computed(() => {
+    const user = this.currentUser();
+    return (user?.user_metadata?.['avatar_url'] as string) || 'images/profile.png';
+  });
+
+
+async updateProfile(fullName: string, username: string, avatarUrl?: string) {
+  const metadata: Record<string, any> = {
+    full_name: fullName,
+    username: username
+  };
+  if (avatarUrl) {
+    metadata['avatar_url'] = avatarUrl;
+  }
+
+  const { data, error } = await this.supabase.auth.updateUser({
+    data: metadata
+  });
+
+  if (!error && data.user) {
+    this.currentUser.set(data.user);
+  }
+
+  return { data, error };
+}
+
 }

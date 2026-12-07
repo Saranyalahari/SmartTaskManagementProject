@@ -16,6 +16,7 @@ export class Layout {
 
   // Uses the computed username signal directly from your AuthService
   username = this.authService.username;
+  avatarUrl = this.authService.avatarUrl;
   todayDate = new Date();
 
   async logout(): Promise<void> {

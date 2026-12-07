@@ -11,13 +11,12 @@ import { taskService } from '../../core/services/task';
   templateUrl: './kanban.html',
   styleUrl: './kanban.css'
 })
-export class Kanban implements OnInit {
+export class Kanban {
   private taskService = inject(taskService);
   private router = inject(Router);
 
   activeMenuTaskId: number | undefined = undefined;
   selectedPriority: 'All' | 'Low' | 'Medium' | 'High' = 'All';
-  tasks: Task[] = [];
 
   columns: { key: 'To Do' | 'In Progress' | 'Completed'; label: string }[] = [
     { key: 'To Do', label: 'To Do' },
@@ -25,23 +24,18 @@ export class Kanban implements OnInit {
     { key: 'Completed', label: 'Done' }
   ];
 
-  ngOnInit(): void {
-    this.taskService.tasks$.subscribe((allTasks) => {
-      this.tasks = allTasks;
-    });
-  }
-
+  // Reads directly from the reactive signal for instant column updates
   getTasksByStatus(status: 'To Do' | 'In Progress' | 'Completed'): Task[] {
-    return this.tasks.filter(task => {
+    return this.taskService.tasks().filter(task => {
       const matchesStatus = task.status === status;
-      const matchesPriority = this.selectedPriority === 'All' || task.priority === this.selectedPriority;
+      const matchesPriority =
+        this.selectedPriority === 'All' || task.priority === this.selectedPriority;
       return matchesStatus && matchesPriority;
     });
   }
 
-  // Cycles priority filter on button click
   toggleFilter(): void {
-    const order: ('All' | 'Low' | 'Medium' | 'High')[] = ['All', 'High', 'Medium', 'Low'];
+    const order: ('All' | 'High' | 'Medium' | 'Low')[] = ['All', 'High', 'Medium', 'Low'];
     const nextIdx = (order.indexOf(this.selectedPriority) + 1) % order.length;
     this.selectedPriority = order[nextIdx];
   }
@@ -63,14 +57,14 @@ export class Kanban implements OnInit {
     }
   }
 
-  markAsDone(task: Task): void {
-    this.taskService.editTask({ ...task, status: 'Completed' });
+  async markAsDone(task: Task): Promise<void> {
     this.activeMenuTaskId = undefined;
+    await this.taskService.editTask({ ...task, status: 'Completed' });
   }
 
-  deleteTask(id: number | undefined): void {
+  async deleteTask(id: number | undefined): Promise<void> {
     if (id === undefined) return;
-    this.taskService.deleteTask(id, true);
     this.activeMenuTaskId = undefined;
+    await this.taskService.deleteTask(id);
   }
 }

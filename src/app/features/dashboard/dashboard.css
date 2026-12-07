@@ -1,3 +1,10 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
 .dashboard-wrapper {
   display: flex;
   flex-direction: column;
@@ -21,7 +28,7 @@
 .quick-add-btn {
   background-color: #d6e4f7;
   color: #1a1a1a;
-  border: none;
+  border: 1px solid #93c5fd;
   padding: 10px 18px;
   border-radius: 8px;
   font-size: 0.9rem;
@@ -31,9 +38,10 @@
 }
 
 .quick-add-btn:hover {
-  background-color: #bdd3f2;
+  background-color: #8ab5f1;
 }
 
+/* Row 1: Statistics Cards */
 .stats-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -52,17 +60,9 @@
   gap: 4px;
 }
 
-.stat-card.completed { 
-    border-left-color: #10b981; 
-}
-
-.stat-card.pending { 
-    border-left-color: #f59e0b; 
-}
-
-.stat-card.overdue { 
-    border-left-color: #ef4444; 
-}
+.stat-card.completed { border-left-color: #10b981; }
+.stat-card.pending   { border-left-color: #f59e0b; }
+.stat-card.overdue   { border-left-color: #ef4444; }
 
 .stat-label {
   font-size: 1rem;
@@ -75,7 +75,7 @@
   color: #0f172a;
 }
 
-
+/* Rows 2 & 3 Grid */
 .main-grid {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
@@ -86,6 +86,7 @@
 }
 
 .card {
+  background: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 10px;
   padding: 16px;
@@ -99,22 +100,13 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   flex-shrink: 0;
 }
 
 .card-header h3 {
   font-size: 1rem;
   color: #0f0f0f;
-}
-
-.badge {
-  background: #e0e7ff;
-  color: #1d4ed8;
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 6px;
 }
 
 .view-link {
@@ -124,7 +116,56 @@
   font-weight: 600;
 }
 
-/* Row 2 Left: Weekly Bar Chart */
+/* Shared Pills & Badges */
+.pill,
+.status,
+.badge {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.badge,
+.status.progress {
+  background: #e0e7ff;
+  color: #1d4ed8;
+}
+
+.pill.urgent        { background: #fee2e2; color: #b91c1c; }
+.pill.warning       { background: #fef3c7; color: #b45309; }
+.pill.normal        { background: #e0f2fe; color: #0369a1; }
+.status.done        { background: #dcfce7; color: #15803d; }
+.status.pending-tag { background: #f1f5f9; color: #475569; }
+
+/* Weekly / Monthly Switcher */
+.chart-toggle {
+  display: inline-flex;
+  background: #f1f5f9;
+  padding: 3px;
+  border-radius: 6px;
+  gap: 2px;
+}
+
+.chart-toggle button {
+  border: none;
+  background: transparent;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #64748b;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.chart-toggle button.active {
+  background: #ffffff;
+  color: #1d4ed8;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+/* Row 2 Left: Bar Chart */
 .weekly-chart {
   flex: 1;
   display: flex;
@@ -144,11 +185,25 @@
   gap: 6px;
 }
 
+.bar-count {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
 .bar {
   width: 28px;
-  background-color: #3b82f6;
+  background-color: #85ace4;
   border-radius: 6px 6px 0 0;
   transition: height 0.3s ease;
+}
+
+.bar.monthly-bar {
+  width: 18px;
+}
+
+.bar.empty-bar {
+  background-color: #e2e8f0;
 }
 
 .bar-col span {
@@ -191,21 +246,6 @@
   color: #64748b;
 }
 
-.pill, .status {
-  font-size: 0.74rem;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 6px;
-}
-
-.pill.urgent   { background: #fee2e2; color: #b91c1c; }
-.pill.warning  { background: #fef3c7; color: #b45309; }
-.pill.normal   { background: #e0f2fe; color: #0369a1; }
-
-.status.done        { background: #dcfce7; color: #15803d; }
-.status.progress    { background: #e0e7ff; color: #1d4ed8; }
-.status.pending-tag { background: #f1f5f9; color: #475569; }
-
 /* Row 3 Right: Productivity Summary */
 .summary-body {
   display: flex;
@@ -218,7 +258,6 @@
   width: 96px;
   height: 96px;
   border-radius: 50%;
-  background: conic-gradient(#2563eb 67%, #e2e8f0 0);
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -274,86 +313,4 @@
 .goal-note {
   font-size: 0.78rem;
   color: #64748b;
-}
-
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(15, 23, 42, 0.45);
-  display: grid;
-  place-items: center;
-  z-index: 1000;
-}
-
-.modal-card {
-  background: #ffffff;
-  width: 440px;
-  max-width: 92vw;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.15);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.close-btn {
-  background: none;
-  border: none;
-  font-size: 1.1rem;
-  cursor: pointer;
-  color: #64748b;
-}
-
-.modal-form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.modal-form input,
-.modal-form textarea,
-.modal-form select {
-  padding: 9px 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  font-size: 0.9rem;
-  font-family: inherit;
-}
-
-.modal-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 4px;
-}
-
-.btn-cancel {
-  background: #f1f5f9;
-  border: none;
-  padding: 8px 14px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.btn-save {
-  background: #2563eb;
-  color: #ffffff;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 6px;
-  font-weight: 600;
-  cursor: pointer;
 }

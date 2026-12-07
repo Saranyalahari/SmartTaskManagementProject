@@ -6,7 +6,8 @@
   padding: 0;
 }
 
-html, body {
+html,
+body {
   width: 100%;
   height: 100%;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -16,7 +17,7 @@ html, body {
 .app-layout {
   display: flex;
   flex-direction: column;
-  height: 100vh;      /* Locks layout height so sidebar stretches to the bottom */
+  height: 100vh;
   overflow: hidden;
 }
 
@@ -31,10 +32,14 @@ html, body {
   flex-shrink: 0;
 }
 
-.header-left {
+.header-left,
+.header-right {
   display: flex;
   align-items: center;
-  gap: 32px;
+}
+
+.header-right {
+  gap: 14px;
 }
 
 .heading {
@@ -46,20 +51,7 @@ html, body {
   white-space: nowrap;
 }
 
-/* Menu Bar Next to Heading */
-.top-menu {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
 /* Right Side: Welcome, Date & Avatar */
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
 .welcome-info {
   display: flex;
   flex-direction: column;
@@ -103,7 +95,7 @@ html, body {
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between; /* Pushes .sidebar-footer to the bottom */
+  justify-content: space-between;
 }
 
 .sidebar ul {
@@ -113,16 +105,31 @@ html, body {
   gap: 10px;
 }
 
-.sidebar a {
+/* Shared Sidebar Link & Logout Button Styling */
+.sidebar a,
+.logout-btn {
   display: flex;
   align-items: center;
   gap: 12px;
-  text-decoration: none;
   color: #1a1a1a;
+  font-family: inherit;
   font-size: 1rem;
   padding: 10px 12px;
   border-radius: 6px;
   transition: background-color 0.2s ease;
+}
+
+.sidebar a {
+  text-decoration: none;
+}
+
+.logout-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
 }
 
 .sidebar a:hover,
@@ -143,24 +150,6 @@ html, body {
   padding-top: 12px;
   border-top: 1px solid #b6cde8;
 }
-
-.logout-btn {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: none;
-  border: none;
-  color: #1a1a1a;
-  font-size: 1rem;
-  font-weight: 600;
-  padding: 10px 12px;
-  border-radius: 6px;
-  cursor: pointer;
-  text-align: left;
-  transition: background-color 0.2s ease;
-}
-
 
 /* Routed Page Area */
 .main-content {

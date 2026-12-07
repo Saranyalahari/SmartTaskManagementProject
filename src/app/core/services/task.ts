@@ -1,108 +1,98 @@
-import { Injectable, inject } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { Injectable, effect, inject, signal } from '@angular/core';
 import { Task } from '../../models/tasks.model';
-import { SupabaseService } from '../../services/supabase';
+import { AuthService } from './auth';
 
 @Injectable({
   providedIn: 'root'
 })
 export class taskService {
-  private supabaseService = inject(SupabaseService);
-  private tasks: Task[] = [];
+  private authService = inject(AuthService);
 
-  private tasksSubject = new BehaviorSubject<Task[]>([]);
-  tasks$: Observable<Task[]> = this.tasksSubject.asObservable();
+  // Reactive Signal: updates TaskList, Dashboard, Kanban & Calendar immediately
+  readonly tasks = signal<Task[]>([]);
 
   constructor() {
-    // Automatically fetch tasks when a user logs in, and clear when they log out
-    this.supabaseService.currentUser$.subscribe((user) => {
+    // Automatically loads tasks when user logs in, and clears when logged out
+    effect(() => {
+      const user = this.authService.currentUser();
       if (user) {
         this.loadTasks();
       } else {
-        this.tasks = [];
-        this.tasksSubject.next([]);
+        this.tasks.set([]);
       }
     });
   }
 
   private mapFromDb(row: any): Task {
-    return {
-      id: row.id,
-      title: row.title,
-      description: row.description,
-      category: row.category,
-      priority: row.priority,
-      status: row.status,
-      dueDate: row.due_date,
-      estimatedDuration: Number(row.estimated_duration),
-      createdAt: new Date(row.created_at),
-      completedAt: row.completed_at ? new Date(row.completed_at) : null
-    };
-  }
+  return {
+    id: row.user_task_id ?? row.id, // Uses per-user ID (1, 2, 3...)
+    dbId: row.id,                    // Keeps actual database row ID for edit/delete
+    title: row.title,
+    description: row.description,
+    category: row.category,
+    priority: row.priority,
+    status: row.status,
+    dueDate: row.due_date,
+    estimatedDuration: Number(row.estimated_duration),
+    createdAt: new Date(row.created_at),
+    completedAt: row.completed_at ? new Date(row.completed_at) : null
+  } as Task;
+}
 
-  // 1. RETRIEVE ONLY CURRENT USER'S TASKS (Filtered automatically by Supabase RLS)
+  // 1. RETRIEVE ALL TASKS FOR LOGGED-IN USER
   async loadTasks(): Promise<void> {
-    const userId = this.supabaseService.currentUserId;
+    const { data: authData } = await this.authService.supabase.auth.getUser();
+    const userId = authData.user?.id;
     if (!userId) return;
 
-    const { data, error } = await this.supabaseService.client
+    const { data, error } = await this.authService.supabase
       .from('tasks')
       .select('*')
       .eq('user_id', userId)
       .order('id', { ascending: true });
 
-    if (error) {
-      console.error('Error loading user tasks:', error.message);
-      return;
+    if (!error && data) {
+      this.tasks.set(data.map((row: any) => this.mapFromDb(row)));
     }
-
-    this.tasks = (data || []).map(row => this.mapFromDb(row));
-    this.tasksSubject.next([...this.tasks]);
-  }
-
-  getAllTasks(): Task[] {
-    return [...this.tasks];
   }
 
   getTaskById(id: number): Task | undefined {
-    return this.tasks.find(t => t.id === id);
+    return this.tasks().find(t => t.id === id);
   }
 
-  // 2. ADD TASK LINKED TO LOGGED-IN USER
-  async addTask(newTaskData: Omit<Task, 'id' | 'createdAt' | 'completedAt'>): Promise<void> {
-    const userId = this.supabaseService.currentUserId;
-    if (!userId) {
-      console.error('Cannot add task: no user logged in.');
-      return;
-    }
+  // 2. ADD TASK
+ async addTask(newTaskData: Omit<Task, 'id' | 'createdAt' | 'completedAt'>): Promise<void> {
+  const { data: authData } = await this.authService.supabase.auth.getUser();
+  const userId = authData.user?.id;
+  if (!userId) return;
 
-    const payload = {
-      user_id: userId,
-      title: newTaskData.title,
-      description: newTaskData.description,
-      category: newTaskData.category,
-      priority: newTaskData.priority,
-      status: newTaskData.status,
-      due_date: newTaskData.dueDate,
-      estimated_duration: newTaskData.estimatedDuration,
-      completed_at: newTaskData.status === 'Completed' ? new Date().toISOString() : null
-    };
+  // Assigns 1 for first task, then increments based on user's existing tasks
+  const nextUserTaskId = this.tasks().length > 0
+    ? Math.max(...this.tasks().map(t => t.id ?? 0)) + 1
+    : 1;
 
-    const { data, error } = await this.supabaseService.client
-      .from('tasks')
-      .insert([payload])
-      .select()
-      .single();
+  const payload = {
+    user_id: userId,
+    user_task_id: nextUserTaskId,
+    title: newTaskData.title,
+    description: newTaskData.description || '',
+    category: newTaskData.category || 'Work',
+    priority: newTaskData.priority || 'Medium',
+    status: newTaskData.status || 'To Do',
+    due_date: newTaskData.dueDate,
+    estimated_duration: Number(newTaskData.estimatedDuration) || 1,
+    completed_at: newTaskData.status === 'Completed' ? new Date().toISOString() : null
+  };
 
-    if (error) {
-      console.error('Error adding task:', error.message);
-      return;
-    }
+  const { data, error } = await this.authService.supabase
+    .from('tasks')
+    .insert([payload])
+    .select()
+    .single();
 
-    if (data) {
-      this.tasks.push(this.mapFromDb(data));
-      this.tasksSubject.next([...this.tasks]);
-    }
+  if (!error && data) {
+    this.tasks.update(current => [...current, this.mapFromDb(data)]);
+  }
   }
 
   // 3. EDIT TASK
@@ -129,40 +119,30 @@ export class taskService {
       completed_at: completedAt
     };
 
-    const { data, error } = await this.supabaseService.client
+    const { data, error } = await this.authService.supabase
       .from('tasks')
       .update(payload)
       .eq('id', updatedTask.id)
       .select()
       .single();
 
-    if (error) {
-      console.error('Error updating task:', error.message);
-      return;
-    }
-
-    if (data) {
-      const idx = this.tasks.findIndex(t => t.id === updatedTask.id);
-      if (idx !== -1) {
-        this.tasks[idx] = this.mapFromDb(data);
-        this.tasksSubject.next([...this.tasks]);
-      }
+    if (!error && data) {
+      const mapped = this.mapFromDb(data);
+      this.tasks.update(current =>
+        current.map(t => (t.id === updatedTask.id ? mapped : t))
+      );
     }
   }
 
   // 4. DELETE TASK
-  async deleteTask(id: number, p0: boolean): Promise<void> {
-    const { error } = await this.supabaseService.client
+  async deleteTask(id: number): Promise<void> {
+    const { error } = await this.authService.supabase
       .from('tasks')
       .delete()
       .eq('id', id);
 
-    if (error) {
-      console.error('Error deleting task:', error.message);
-      return;
+    if (!error) {
+      this.tasks.update(current => current.filter(t => t.id !== id));
     }
-
-    this.tasks = this.tasks.filter(t => t.id !== id);
-    this.tasksSubject.next([...this.tasks]);
   }
 }

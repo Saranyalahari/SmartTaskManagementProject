@@ -1,1 +1,85 @@
-<p>analytics works!</p>
+<div class="analytics-wrapper">
+  <div class="analytics-header">
+    <h2>Analytics &amp; Insights</h2>
+    <p class="subtitle">Visual breakdown of task progress, time allocation, and productivity trends</p>
+  </div>
+
+  <!-- Row 1: Time Tracking Analytics Cards -->
+  <section class="time-cards-row">
+    <div class="time-card">
+      <span class="label">Total Estimated Time</span>
+      <strong>{{ totalEstimatedHours }} hrs</strong>
+    </div>
+    <div class="time-card completed">
+      <span class="label">Completed Work Hours</span>
+      <strong>{{ completedHours }} hrs</strong>
+    </div>
+    <div class="time-card remaining">
+      <span class="label">Remaining Hours</span>
+      <strong>{{ remainingHours }} hrs</strong>
+    </div>
+    <div class="time-card avg">
+      <span class="label">Avg. Duration / Task</span>
+      <strong>{{ avgHoursPerTask }} hrs</strong>
+    </div>
+  </section>
+
+  <!-- Row 2: Chart.js Visualizations (Doughnut, Line with 3-Week Nav, Bar) -->
+  <section class="charts-grid">
+    <div class="chart-card">
+      <h3>Task Status Distribution</h3>
+      <div class="canvas-box">
+        <canvas #statusCanvas></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-card-header">
+        <h3>Weekly Productivity Trend</h3>
+        <div class="week-nav">
+          <button
+            type="button"
+            (click)="changeWeek(-1)"
+            [disabled]="weekOffset <= -3"
+            title="Previous week"
+          >
+            &lt;
+          </button>
+          <span>{{ weekLabel }}</span>
+          <button
+            type="button"
+            (click)="changeWeek(1)"
+            [disabled]="weekOffset >= 0"
+            title="Next week"
+          >
+            &gt;
+          </button>
+        </div>
+      </div>
+      <div class="canvas-box">
+        <canvas #trendCanvas></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <h3>Category Analysis</h3>
+      <div class="canvas-box">
+        <canvas #categoryCanvas></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- Row 3: Productivity Insights -->
+  <section class="insights-section">
+    <h3>Productivity Insights</h3>
+    <div class="insights-grid">
+      <div class="insight-item" *ngFor="let item of insights">
+        <span class="insight-icon">{{ item.icon }}</span>
+        <div class="insight-text">
+          <strong>{{ item.title }}</strong>
+          <p>{{ item.detail }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

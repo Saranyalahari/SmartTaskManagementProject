@@ -1,13 +1,16 @@
-:host {
+:host,
+.tasklist-wrapper,
+.table-card {
   display: flex;
   flex-direction: column;
+}
+
+:host {
   height: 100%;
   min-height: 0;
 }
 
 .tasklist-wrapper {
-  display: flex;
-  flex-direction: column;
   height: 100%;
   gap: 16px;
 }
@@ -33,21 +36,28 @@
   margin-top: 2px;
 }
 
-.header-actions {
+.header-actions,
+.sort-control {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+.sort-control {
+  gap: 6px;
 }
 
 .search-input,
 .status-select {
   padding: 8px 12px;
   border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 0.85rem;
+  font-family: inherit;
   background: #ffffff;
   color: #1e293b;
   outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .search-input {
@@ -56,23 +66,39 @@
 
 .search-input:focus,
 .status-select:focus {
-  border-color: #2563eb;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.35);
 }
 
-.btn-primary {
-  background-color: #2563eb;
-  color: #ffffff;
-  border: none;
+/* Unified Theme Buttons (Matches Dashboard, Kanban, Calendar & Settings) */
+.btn-primary,
+.btn-sort-dir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   padding: 8px 16px;
-  border-radius: 6px;
+  background-color: #d6e4f7;
+  color: #0f172a;
+  border: 1px solid #93c5fd;
+  border-radius: 8px;
+  font-family: inherit;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.btn-primary:hover {
-  background-color: #1d4ed8;
+.btn-sort-dir {
+  padding: 8px 12px;
+  font-size: 0.82rem;
+}
+
+.btn-primary:hover,
+.btn-sort-dir:hover {
+  background-color: #8ab5f1;
+  border-color: #60a5fa;
 }
 
 /* Table Card Container */
@@ -82,8 +108,6 @@
   border: 1px solid #e2e8f0;
   border-radius: 10px;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
   min-height: 0;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
@@ -111,6 +135,22 @@
   padding: 12px 14px;
   border-bottom: 1px solid #cbd5e1;
   z-index: 5;
+}
+
+.tasks-table thead th.sortable {
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease;
+}
+
+.tasks-table thead th.sortable:hover {
+  background-color: #e2e8f0;
+}
+
+.sort-icon {
+  font-size: 0.72rem;
+  color: #64748b;
+  margin-left: 4px;
 }
 
 .tasks-table tbody td {
@@ -146,7 +186,7 @@
   font-size: 0.82rem;
 }
 
-/* Category Pills */
+/* Category & Status Pills */
 .cat-badge {
   font-size: 0.75rem;
   font-weight: 600;
@@ -154,23 +194,15 @@
   border-radius: 4px;
 }
 
-.cat-badge.work       { background: #ede9fe; color: #6d28d9; }
-.cat-badge.project    { background: #fce7f3; color: #be185d; }
-.cat-badge.assignment { background: #fef3c7; color: #b45309; }
-.cat-badge.research   { background: #e0f2fe; color: #0369a1; }
-.cat-badge.other      { background: #dcfce7; color: #15803d; }
-
-/* Priority Indicators */
 .priority-dot {
   font-size: 0.78rem;
   font-weight: 600;
 }
 
-.priority-dot.normal { color: #22c55e; }
 .priority-dot.low    { color: #94a3b8; }
+.priority-dot.medium { color: #f59e0b; }
 .priority-dot.high   { color: #ef4444; }
 
-/* Status Pills */
 .status-pill {
   font-size: 0.75rem;
   font-weight: 600;
@@ -182,7 +214,7 @@
 .status-pill.progress { background: #e0e7ff; color: #1d4ed8; }
 .status-pill.done     { background: #dcfce7; color: #15803d; }
 
-/* Action Buttons */
+/* Row Action Buttons */
 .actions-col {
   display: flex;
   gap: 6px;
@@ -195,7 +227,7 @@
   border-radius: 5px;
   cursor: pointer;
   font-size: 0.85rem;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .action-btn.edit:hover {
@@ -210,6 +242,6 @@
 
 .empty-row {
   text-align: center;
-  padding: 32px !important;
+  padding: 32px;
   color: #64748b;
 }

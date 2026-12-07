@@ -1,9 +1,9 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { taskService } from '../../../core/services/task';
 import { Task } from '../../../models/tasks.model';
+import { taskService } from '../../../core/services/task';
 
 @Component({
   selector: 'app-task-form',
@@ -20,57 +20,64 @@ export class TaskForm implements OnInit {
   private location = inject(Location);
 
   taskForm!: FormGroup;
-  allTasks: Task[] = [];
   isEditMode = false;
   editingTaskId: number | undefined;
 
+  // Today's date in local YYYY-MM-DD format (e.g., "2026-12-06")
+  minDate: string = this.getTodayLocalString();
+
+  private getTodayLocalString(): string {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  // Validator to block past dates even if typed manually
+  private noPastDateValidator = (control: AbstractControl): ValidationErrors | null => {
+    if (!control.value) return null;
+    return control.value < this.minDate ? { pastDate: true } : null;
+  };
+
   ngOnInit(): void {
-    // 1. Initialize Reactive Form matching your HTML formControlNames
     this.taskForm = this.fb.group({
       title: ['', Validators.required],
       description: [''],
       category: ['Work'],
       priority: ['Medium'],
       status: ['To Do'],
-      dueDate: ['', Validators.required],
+      dueDate: [this.minDate, [Validators.required, this.noPastDateValidator]],
       estimatedDuration: [1, [Validators.min(0.5)]]
     });
 
-    // 2. Retrieve all tasks
-    this.retrieveAllTasks();
-
-    // 3. Check if opened in Edit Mode via URL (e.g., /taskForm?id=1)
+    // Check if opened in Edit Mode (?id=...)
     const idParam = this.route.snapshot.queryParamMap.get('id');
     if (idParam) {
       const existingTask = this.taskService.getTaskById(Number(idParam));
       if (existingTask) {
-        this.loadTaskForEdit(existingTask);
+        this.isEditMode = true;
+        this.editingTaskId = existingTask.id;
+        this.taskForm.patchValue({
+          title: existingTask.title,
+          description: existingTask.description,
+          category: existingTask.category,
+          priority: existingTask.priority,
+          status: existingTask.status,
+          dueDate: existingTask.dueDate,
+          estimatedDuration: existingTask.estimatedDuration
+        });
       }
+    }
+
+    // Check if pre-selecting status from Kanban (+ Add a task)
+    const statusParam = this.route.snapshot.queryParamMap.get('status');
+    if (statusParam && !this.isEditMode) {
+      this.taskForm.patchValue({ status: statusParam });
     }
   }
 
-  // Retrieve all tasks from service
-  retrieveAllTasks(): void {
-    this.allTasks = this.taskService.getAllTasks();
-  }
-
-  // Populate form when editing a task
-  loadTaskForEdit(task: Task): void {
-    this.isEditMode = true;
-    this.editingTaskId = task.id;
-    this.taskForm.patchValue({
-      title: task.title,
-      description: task.description,
-      category: task.category,
-      priority: task.priority,
-      status: task.status,
-      dueDate: task.dueDate,
-      estimatedDuration: task.estimatedDuration
-    });
-  }
-
-  // Add new task OR save edited task
-  onSubmit(): void {
+  async onSubmit(): Promise<void> {
     if (this.taskForm.invalid) {
       this.taskForm.markAllAsTouched();
       return;
@@ -81,28 +88,15 @@ export class TaskForm implements OnInit {
     if (this.isEditMode && this.editingTaskId !== undefined) {
       const existing = this.taskService.getTaskById(this.editingTaskId);
       if (existing) {
-        this.taskService.editTask({
-          ...existing,
-          ...formValues
-        });
+        await this.taskService.editTask({ ...existing, ...formValues });
       }
     } else {
-      // Adds task and assigns sequential ID starting from 1
-      this.taskService.addTask(formValues);
+      await this.taskService.addTask(formValues);
     }
 
-    this.retrieveAllTasks();
-    this.router.navigate(['/taskList']);
+    this.goBack();
   }
 
-  // Delete a task and re-number IDs from 1
-  deleteTask(id: number | undefined): void {
-    if (id === undefined) return;
-    this.taskService.deleteTask(id, true);
-    this.retrieveAllTasks();
-  }
-
-  // Back / Cancel button handler
   goBack(): void {
     if (window.history.length > 1) {
       this.location.back();

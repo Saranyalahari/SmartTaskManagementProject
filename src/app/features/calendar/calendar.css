@@ -24,26 +24,33 @@
   flex-shrink: 0;
 }
 
+.calendar-header h2 {
+  font-size: 1.35rem;
+  color: #0f172a;
+}
+
 .nav-buttons {
   display: flex;
   gap: 8px;
 }
 
 .nav-buttons button {
-  padding: 6px 12px;
+  padding: 7px 14px;
   background-color: #d6e4f7;
-  border: 1px solid #b6cde8;
+  color: #0f172a;
+  border: 1px solid #93c5fd;
   border-radius: 6px;
-  font-weight: 500;
+  font-size: 0.85rem;
+  font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
-.nav-buttons .btn-add {
-  background-color: #2563eb;
-  color: #ffffff;
-  border-color: #2563eb;
+.nav-buttons button:hover {
+  background-color: #8ab5f1;
 }
 
+/* 7-Column Calendar Grid */
 .calendar-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -54,20 +61,23 @@
   min-height: 0;
 }
 
-.weekday {
-  background-color: #f1f5f9;
-  font-weight: 600;
-  font-size: 0.85rem;
-  display: grid;
-  place-items: center;
+.weekday,
+.day-cell {
   border-right: 1px solid #e2e8f0;
   border-bottom: 1px solid #e2e8f0;
 }
 
+.weekday {
+  background-color: #f1f5f9;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #334155;
+  display: grid;
+  place-items: center;
+}
+
 .day-cell {
   padding: 6px;
-  border-right: 1px solid #e2e8f0;
-  border-bottom: 1px solid #e2e8f0;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -102,8 +112,8 @@
 
 .task-pill {
   font-size: 0.72rem;
-  font-weight: 500;
-  padding: 2px 6px;
+  font-weight: 600;
+  padding: 3px 6px;
   border-radius: 4px;
   white-space: nowrap;
   overflow: hidden;
@@ -111,6 +121,11 @@
   cursor: pointer;
   background-color: #e0f2fe;
   color: #0369a1;
+  transition: opacity 0.15s ease;
+}
+
+.task-pill:hover {
+  opacity: 0.85;
 }
 
 .task-pill.high   { background-color: #fee2e2; color: #b91c1c; }

@@ -15,14 +15,14 @@
       />
 
       @if (errorMessage()) {
-        <p role="alert" style="color: #b00020; margin: 4px 0;">{{ errorMessage() }}</p>
+        <p role="alert" class="error-alert">{{ errorMessage() }}</p>
       }
 
       <div class="button-group">
         <button type="submit" class="btn" [disabled]="isSubmitting()">
           {{ isSubmitting() ? 'Registering...' : 'Register' }}
         </button>
-        <button type="button" class="btn" (click)="onCancel()">cancel</button>
+        <button type="button" class="btn" (click)="onCancel()">Cancel</button>
       </div>
     </form>
   </div>
