@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { SupabaseService } from '../../../services/supabase';
+import { AuthService } from '../../../core/services/auth';
 
 @Component({
   selector: 'app-login',
@@ -13,7 +13,7 @@ import { SupabaseService } from '../../../services/supabase';
 })
 export class Login {
   private fb = inject(FormBuilder);
-  private supabase = inject(SupabaseService);
+  private supabase = inject(AuthService);
   private router = inject(Router);
 
   loginForm: FormGroup = this.fb.group({
@@ -52,16 +52,16 @@ export class Login {
   }
 
   async ForgotPassword(): Promise<void> {
-    const email = this.loginForm.get('email')?.value;
-    if (!email) {
-      this.errorMessage.set('Enter your email above first to reset your password.');
-      return;
-    }
-    const { error } = await this.supabase.client.auth.resetPasswordForEmail(email);
-    if (error) {
-      this.errorMessage.set(error.message);
-    } else {
-      this.errorMessage.set('Password reset link sent to your email.');
-    }
+  const email = this.loginForm.get('email')?.value;
+  if (!email) {
+    this.errorMessage.set('Enter your email above first to reset your password.');
+    return;
+  }
+  const { error } = await this.supabase.resetPassword(email);
+  if (error) {
+    this.errorMessage.set(error.message);
+  } else {
+    this.errorMessage.set('Password reset link sent to your email.');
+  }
   }
 }

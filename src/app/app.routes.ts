@@ -10,6 +10,7 @@ import { TaskList } from './features/tasks/task-list/task-list';
 import { Layout } from './core/layout/layout';
 import { Settings } from './features/settings/settings';
 import { ForgotPassword } from './features/auth/forgot-password/forgot-password';
+import { authGuardGuard } from './core/guards/auth-guard-guard';
 
 export const routes: Routes = [
   {
@@ -31,6 +32,7 @@ export const routes: Routes = [
   {
     path: '',
     component: Layout,
+    canActivate: [authGuardGuard],
     children: [
       { path: 'dashboard', component: Dashboard },
       { path: 'calendar', component: Calendar },

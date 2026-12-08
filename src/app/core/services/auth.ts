@@ -85,5 +85,4 @@ async updateProfile(fullName: string, username: string, avatarUrl?: string) {
 
   return { data, error };
 }
-
 }

@@ -44,7 +44,7 @@ export class TaskForm implements OnInit {
     this.taskForm = this.fb.group({
       title: ['', Validators.required],
       description: [''],
-      category: ['Work'],
+      category: [''],
       priority: ['Medium'],
       status: ['To Do'],
       dueDate: [this.minDate, [Validators.required, this.noPastDateValidator]],

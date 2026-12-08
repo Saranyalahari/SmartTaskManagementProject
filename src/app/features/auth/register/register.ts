@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { SupabaseService } from '../../../services/supabase';
+import { AuthService } from '../../../core/services/auth';
 
 @Component({
   selector: 'app-register',
@@ -13,7 +13,7 @@ import { SupabaseService } from '../../../services/supabase';
 })
 export class Register {
   private fb = inject(FormBuilder);
-  private supabase = inject(SupabaseService);
+  private supabase = inject(AuthService);
   private router = inject(Router);
 
   // Matches all 5 formControlName fields in your register.html
@@ -47,16 +47,8 @@ export class Register {
     this.errorMessage.set('');
 
     // Save full_name and username inside Supabase user_metadata
-    const { error } = await this.supabase.client.auth.signUp({
-      email,
-      password,
-      options: {
-        data: {
-          full_name: fullName,
-          username: username
-        }
-      }
-    });
+    const { error } = await this.supabase.signUp(email, password, fullName, username);
+
 
     this.isSubmitting.set(false);
 
